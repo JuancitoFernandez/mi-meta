@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Meta - Gestor de Ahorros</title>
+    <!-- Flask usa url_for para enlazar archivos estáticos de forma segura -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="contenedor">
+        <header>
+            <h1>Mi Meta 🎯</h1>
+            <p>Organiza tus ahorros y alcanza tus proyectos</p>
+        </header>
+
+        <!-- Formulario para crear un objetivo -->
+        <section class="panel-creacion">
+            <h2>Nuevo Objetivo</h2>
+            <form id="form-objetivo">
+                <input type="text" id="nombre" placeholder="Nombre (ej. Vacaciones)" required>
+                <input type="text" id="destino" placeholder="Destino (ej. Japón)" required>
+                <input type="number" id="monto" placeholder="Monto total a alcanzar" min="1" required>
+                <button type="submit">Crear Meta</button>
+            </form>
+        </section>
+
+        <!-- Contenedor donde JavaScript inyectará las tarjetas -->
+        <section id="lista-objetivos" class="grid-objetivos">
+            <!-- Las tarjetas de objetivos aparecerán aquí -->
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
